@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Entrar | Onze em Campo{% endblock %}
+{% block content %}
+<section class="wrap section narrow">
+  <header class="page-heading"><p class="eyebrow"><span></span> Minha conta</p><h1>Entrar</h1></header>
+  <form method="post" class="panel stack" {% if demo %}data-demo-form="login"{% endif %}>
+    {% csrf_token %}
+    {{ form.as_p }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button type="submit" class="btn primary">Entrar <span class="icon-arrow" aria-hidden="true"></span></button>
+  </form>
+</section>
+{% endblock %}

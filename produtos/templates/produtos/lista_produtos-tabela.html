@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Gerenciar camisas | Onze em Campo{% endblock %}
+{% block content %}
+<section class="wrap section"><header class="page-heading"><p class="eyebrow"><span></span> Administração</p><h1>Gerenciar camisas</h1></header>
+{% if perms.produtos.add_produto or demo %}
+<div class="table-tools"><a class="btn primary" href="{% url 'produtos:adicionar' %}">Adicionar camisa</a></div>{% endif %}
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Gerenciar camisas">
+      <table>
+        <thead><tr><th scope="col">Camisa</th><th scope="col">Categoria</th><th scope="col">Preço</th><th scope="col">Estoque</th><th scope="col">Ações</th></tr></thead>
+        <tbody>
+          {% for registro in produtos %}<tr>
+<td><a href="{% url 'produtos:detalhes' registro.pk %}">{{ registro.nome }}</a></td>
+<td>{{ registro.categoria }}</td><td>R$ {{ registro.preco|floatformat:2 }}</td><td>{{ registro.quantidade_estoque }}</td>
+<td>{% if perms.produtos.change_produto or demo %}<a href="{% url 'produtos:editar' registro.pk %}">Editar</a>{% endif %}
+{% if perms.produtos.delete_produto or demo %} <a href="{% url 'produtos:remover' registro.pk %}">Remover</a>{% endif %}</td>
+</tr>
+          {% empty %}<tr><td colspan="5">Nenhum registro encontrado.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+</section>
+{% endblock %}

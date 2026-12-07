@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Camisas | Onze em Campo{% endblock %}
+{% block content %}
+<section class="wrap section">
+  <header class="page-heading"><p class="eyebrow"><span></span> Loja Onze em Campo</p><h1>Camisas</h1><p>Encontre sua próxima camisa de jogo.</p></header>
+  {% if demo %}
+    <div class="filters" aria-label="Filtrar camisas">
+      <button class="pill active" data-filter="todas" aria-pressed="true">Todas</button>
+      <button class="pill" data-filter="Clubes nacionais" aria-pressed="false">Clubes nacionais</button>
+      <button class="pill" data-filter="Clubes internacionais" aria-pressed="false">Clubes internacionais</button>
+      <button class="pill" data-filter="Seleções" aria-pressed="false">Seleções</button>
+    </div>
+  {% endif %}
+  <div class="product-grid" id="catalogo">
+    {% for produto in produtos %}
+      {% include 'produtos/_card_produto.html' %}
+    {% empty %}
+      <p class="empty">Ainda não há camisas no catálogo.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

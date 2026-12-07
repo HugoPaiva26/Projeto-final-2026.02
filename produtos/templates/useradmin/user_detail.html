@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Detalhes do usuário | Onze em Campo{% endblock %}
+{% block content %}
+<section class="wrap section"><header class="page-heading"><p class="eyebrow"><span></span> Administração</p><h1>Detalhes do usuário</h1></header>
+<div class="panel">
+  <h2>{{ managed_user.get_full_name|default:managed_user.username }}</h2>
+  <dl class="facts">
+    <dt>Usuário</dt><dd>{{ managed_user.username }}</dd>
+    <dt>E-mail</dt><dd>{{ managed_user.email|default:'—' }}</dd>
+    <dt>Situação</dt><dd>{% if managed_user.is_active %}Ativo{% else %}Inativo{% endif %}</dd>
+  </dl>
+  <div class="table-tools">
+    <a class="btn ghost" href="{% url 'useradmin:lista' %}">Voltar</a>
+    {% if perms.auth.change_user or demo %}<a class="btn primary" href="{% url 'useradmin:editar' managed_user.pk %}">Editar usuário</a>{% endif %}
+    {% if perms.auth.delete_user or demo %}<a class="btn ghost" href="{% url 'useradmin:excluir' managed_user.pk %}">Excluir usuário</a>{% endif %}
+  </div>
+</div>
+</section>
+{% endblock %}

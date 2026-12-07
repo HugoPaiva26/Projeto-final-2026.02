@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{% if object %}Editar usuário{% else %}Adicionar usuário{% endif %} | Onze em Campo{% endblock %}
+{% block content %}
+<section class="wrap section"><header class="page-heading"><p class="eyebrow"><span></span> Administração</p><h1>{% if object %}Editar usuário{% else %}Adicionar usuário{% endif %}</h1></header>
+<form method="post" class="panel stack" {% if demo %}data-demo-form="administracao"{% endif %}>
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div class="table-tools">
+    <button class="btn primary" type="submit">Salvar</button>
+    <a class="btn ghost" href="{% url 'useradmin:lista' %}">Cancelar</a>
+  </div>
+</form>
+</section>
+{% endblock %}

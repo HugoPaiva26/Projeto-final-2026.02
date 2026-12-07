@@ -1,0 +1,13 @@
+{% url 'produtos:detalhes' produto.pk as detalhe %}
+<article class="product-card">
+  {% if detalhe %}<a class="product-visual" href="{{ detalhe }}" aria-label="Ver {{ produto.nome }}">{% else %}<div class="product-visual">{% endif %}
+    {% if produto.imagem %}<img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}" loading="lazy">
+    {% else %}<div class="shirt-stage {{ produto.arte|default:'rubro' }}"><span class="shirt" aria-hidden="true"></span></div>{% endif %}
+    {% if produto.quantidade_estoque == 0 %}<span class="sold-out">Esgotado</span>{% endif %}
+  {% if detalhe %}</a>{% else %}</div>{% endif %}
+  <div class="product-caption">
+    <p class="eyebrow">{{ produto.categoria }}</p>
+    <h3>{% if detalhe %}<a href="{{ detalhe }}">{{ produto.nome }}</a>{% else %}{{ produto.nome }}{% endif %}</h3>
+    <p class="price">R$ {{ produto.preco|floatformat:2 }}</p>
+  </div>
+</article>

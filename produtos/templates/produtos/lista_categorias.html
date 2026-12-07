@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Categorias | Onze em Campo{% endblock %}
+{% block content %}
+<section class="wrap section"><header class="page-heading"><p class="eyebrow"><span></span> Administração</p><h1>Categorias</h1></header>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Categorias">
+  <table>
+    <thead><tr><th scope="col">Nome</th><th scope="col">Descrição</th></tr></thead>
+    <tbody>
+      {% for registro in categorias %}<tr><td>{{ registro.nome }}</td><td>{{ registro.descricao|default:'—' }}</td></tr>
+      {% empty %}<tr><td colspan="2">Nenhum registro encontrado.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+</section>
+{% endblock %}

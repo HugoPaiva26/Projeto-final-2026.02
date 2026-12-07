@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ produto.nome }} | Onze em Campo{% endblock %}
+{% block content %}
+{% url 'produtos:lista' as catalogo %}
+{% url 'carrinho:adicionar' produto.pk as adicionar %}
+<section class="wrap section">
+  <a class="arrow-link" href="{{ catalogo|default:'/produtos/' }}"><span class="icon-arrow back" aria-hidden="true"></span> Voltar às camisas</a>
+  <div class="detail-layout">
+    <div class="product-visual">
+      {% if produto.imagem %}<img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}">
+      {% else %}<div class="shirt-stage {{ produto.arte|default:'rubro' }}"><span class="shirt" aria-hidden="true"></span></div>{% endif %}
+    </div>
+    <div class="detail-copy">
+      <p class="eyebrow"><span></span>{{ produto.categoria }}</p>
+      <h1>{{ produto.nome }}</h1>
+      <p class="price">R$ {{ produto.preco|floatformat:2 }}</p>
+      <p class="muted">{{ produto.descricao|default:'Camisa de futebol.'|linebreaksbr }}</p>
+      {% if produto.quantidade_estoque > 0 %}
+        <p class="stock">Em estoque</p>
+        {% if adicionar or demo %}
+          <form method="post" action="{{ adicionar }}" class="stack" {% if demo %}data-add-product="{{ produto.pk }}"{% endif %}>
+            {% csrf_token %}
+            <label for="quantidade">Quantidade</label>
+            <input id="quantidade" name="quantidade" type="number" min="1" max="{{ produto.quantidade_estoque }}" value="1" required>
+            <button class="btn primary" type="submit">Adicionar ao carrinho <span class="icon-arrow" aria-hidden="true"></span></button>
+          </form>
+        {% endif %}
+      {% else %}<p class="muted">Produto esgotado.</p>{% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

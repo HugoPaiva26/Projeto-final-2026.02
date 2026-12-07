@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Usuários | Onze em Campo{% endblock %}
+{% block content %}
+<section class="wrap section"><header class="page-heading"><p class="eyebrow"><span></span> Administração</p><h1>Usuários</h1></header>
+{% if perms.auth.add_user or demo %}
+<div class="table-tools"><a class="btn primary" href="{% url 'useradmin:adicionar' %}">Adicionar usuário</a></div>{% endif %}
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Usuários">
+      <table>
+        <thead><tr><th scope="col">Usuário</th><th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">Situação</th></tr></thead>
+        <tbody>
+          {% for registro in users %}<tr>
+<td><a href="{% url 'useradmin:detalhes' registro.pk %}">{{ registro.username }}</a></td>
+<td>{{ registro.get_full_name|default:'—' }}</td><td>{{ registro.email|default:'—' }}</td>
+<td>{% if registro.is_active %}Ativo{% else %}Inativo{% endif %}</td>
+</tr>
+          {% empty %}<tr><td colspan="4">Nenhum registro encontrado.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Onze em Campo | Camisas de futebol{% endblock %}
+{% block content %}
+  {% url 'produtos:lista' as catalogo %}
+  <section class="hero wrap">
+    <div class="hero-content">
+      <p class="eyebrow"><span></span> Camisas de futebol</p>
+      <h1>Vista o seu<br><em>futebol.</em></h1>
+      <p class="hero-copy">Do primeiro apito ao último grito da arquibancada. Encontre a camisa que veste a sua história.</p>
+      <a class="btn primary" href="{{ catalogo|default:'/produtos/' }}">Ver camisas <span class="icon-arrow" aria-hidden="true"></span></a>
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>{% if destaques %}Em destaque{% else %}Explore o catálogo{% endif %}</h2>
+      <a class="arrow-link" href="{{ catalogo|default:'/produtos/' }}">Ver todas <span class="icon-arrow" aria-hidden="true"></span></a>
+    </div>
+    {% if destaques %}
+      <div class="product-grid">
+        {% for produto in destaques %}
+          {% include 'produtos/_card_produto.html' %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">Encontre camisas de clubes e seleções.</p>
+    {% endif %}
+  </section>
+{% endblock %}

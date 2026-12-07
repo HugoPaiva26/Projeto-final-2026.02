@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Pedidos | Onze em Campo{% endblock %}
+{% block content %}
+<section class="wrap section"><header class="page-heading"><p class="eyebrow"><span></span> Administração</p><h1>Pedidos</h1></header>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Pedidos">
+  <table>
+    <thead><tr><th scope="col">Pedido</th><th scope="col">Cliente</th><th scope="col">Data</th><th scope="col">Situação</th><th scope="col">Total</th></tr></thead>
+    <tbody>
+      {% for registro in pedidos %}<tr><td>#{{ registro.pk }}</td><td>{{ registro.cliente.usuario.get_full_name|default:registro.cliente.usuario.username }}</td><td>{{ registro.criado_em|date:'d/m/Y' }}</td><td><span class='status'>{{ registro.get_status_display }}</span></td><td>R$ {{ registro.total_pedido|floatformat:2 }}</td></tr>
+      {% empty %}<tr><td colspan="5">Nenhum registro encontrado.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+</section>
+{% endblock %}

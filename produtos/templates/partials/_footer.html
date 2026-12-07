@@ -1,0 +1,9 @@
+{% url 'paginas:home' as inicio %}
+{% url 'produtos:lista' as catalogo %}
+<footer class="site-footer">
+  <div class="wrap footer-content">
+    <a class="brand" href="{{ inicio|default:'/' }}"><span class="brand-mark" aria-hidden="true">11</span> Onze em Campo</a>
+    <span>Camisas de futebol</span>
+    <a href="{{ catalogo|default:'/produtos/' }}">Ver catálogo <span class="icon-arrow" aria-hidden="true"></span></a>
+  </div>
+</footer>
