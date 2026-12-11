@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar perfil | Manto 10{% endblock %}
+
+{% block content %}
+
+<section class="wrap section narrow">
+
+    <header class="page-heading">
+
+        <p class="eyebrow">
+            <span></span> Minha conta
+        </p>
+
+        <h1>Editar meu perfil</h1>
+
+        <p>
+            Mantenha seus dados pessoais atualizados.
+        </p>
+
+    </header>
+
+    <form method="post" class="panel stack" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <h2>Dados da conta</h2>
+
+        {{ usuario_form.as_p }}
+
+        <hr style="opacity: 0.2; margin: 20px 0;">
+
+        <h2>Dados pessoais</h2>
+
+        {{ cliente_form.as_p }}
+
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+
+            <button type="submit" class="btn primary">
+                Salvar alterações
+            </button>
+
+            <a href="{% url 'clientes:perfil' %}" class="btn">
+                Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

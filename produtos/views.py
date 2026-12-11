@@ -1,7 +1,7 @@
-from django.contrib.auth.decorators import login_required
+
 from django.shortcuts import get_object_or_404, render
 
-from .models import Pedido, Produto
+from .models import Produto
 
 
 def inicio(request):
@@ -26,15 +26,3 @@ def detalhe(request, pk):
         "produto": produto,
         "pagina": "catalogo",
     })
-
-
-@login_required
-def perfil(request):
-    pedidos = Pedido.objects.filter(
-        cliente__usuario=request.user,
-    ).order_by("-criado_em")
-    return render(request, "conta/perfil.html", {"pedidos": pedidos})
-
-
-def carrinho(request):
-    return render(request, "carrinho/detalhe.html")

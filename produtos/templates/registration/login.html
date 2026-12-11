@@ -1,13 +1,42 @@
 {% extends 'base.html' %}
-{% block title %}Entrar | Onze em Campo{% endblock %}
+
+{% block title %}Entrar | Manto 10{% endblock %}
+
 {% block content %}
+
 <section class="wrap section narrow">
-  <header class="page-heading"><p class="eyebrow"><span></span> Minha conta</p><h1>Entrar</h1></header>
-  <form method="post" class="panel stack" {% if demo %}data-demo-form="login"{% endif %}>
-    {% csrf_token %}
-    {{ form.as_p }}
-    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
-    <button type="submit" class="btn primary">Entrar <span class="icon-arrow" aria-hidden="true"></span></button>
-  </form>
+
+    <header class="page-heading">
+        <p class="eyebrow"><span></span> Minha conta</p>
+        <h1>Entrar</h1>
+    </header>
+
+    <form method="post" class="panel stack">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+
+            <button type="submit" class="btn primary">
+                Entrar
+                <span class="icon-arrow" aria-hidden="true"></span>
+            </button>
+
+            <a href="{% url 'clientes:registro' %}" class="btn primary">
+                Registrar-se
+                <span class="icon-arrow" aria-hidden="true"></span>
+            </a>
+
+        </div>
+
+    </form>
+
 </section>
+
 {% endblock %}

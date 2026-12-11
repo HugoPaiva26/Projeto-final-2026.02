@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Finalizar compra | Manto 10{% endblock %}
+
+{% block content %}
+<section class="wrap section">
+  <header class="page-heading">
+    <h1>Finalizar compra</h1>
+  </header>
+
+  <div class="row g-4 align-items-start">
+    <div class="col-12 col-lg-8">
+      <div class="panel">
+        {% if erro %}
+          <p class="alert alert-danger" role="alert">{{ erro }}</p>
+        {% endif %}
+
+        {% if enderecos %}
+          <form method="post" action="{% url 'pedidos:finalizar' %}">
+            {% csrf_token %}
+
+            <fieldset class="mb-4">
+              <legend class="h2 mb-3">Escolha o endereço de entrega</legend>
+
+              {% for endereco in enderecos %}
+                <div class="form-check mb-3">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="endereco_id"
+                    id="endereco-{{ endereco.pk }}"
+                    value="{{ endereco.pk }}"
+                    required
+                  >
+                  <label class="form-check-label" for="endereco-{{ endereco.pk }}">
+                    {{ endereco.logradouro }}, {{ endereco.numero }}
+                    · {{ endereco.bairro }} · {{ endereco.cidade }}/{{ endereco.estado }}
+                    · CEP {{ endereco.cep }}
+                  </label>
+                </div>
+              {% endfor %}
+            </fieldset>
+
+            <button type="submit" class="btn primary">Confirmar pedido</button>
+          </form>
+        {% else %}
+          <h2>Endereço de entrega</h2>
+          <p>Você ainda não cadastrou um endereço.</p>
+          <a class="btn ghost" href="{% url 'clientes:cadastrar_endereco' %}">
+            Cadastrar endereço
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+      <aside class="panel summary">
+        <h2>Resumo do pedido</h2>
+
+        {% for item in itens %}
+          <div class="summary-line">
+            <span>{{ item.quantidade }}× {{ item.produto.nome }}</span>
+            <strong>R$ {{ item.subtotal|floatformat:2 }}</strong>
+          </div>
+        {% endfor %}
+
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <strong>R$ {{ subtotal|floatformat:2 }}</strong>
+        </div>
+
+        <a class="btn ghost" href="{% url 'pedidos:carrinho' %}">
+          Voltar ao carrinho
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

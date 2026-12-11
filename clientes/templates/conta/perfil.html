@@ -1,0 +1,208 @@
+{% extends 'base.html' %}
+
+{% block title %}Meu perfil | Manto 10{% endblock %}
+
+{% block content %}
+
+{% url 'logout' as sair %}
+{% url 'login' as entrar %}
+
+<section class="panel stack" aria-labelledby="titulo-enderecos">
+    <h2 id="titulo-enderecos">Endereços de entrega</h2>
+
+    {% for endereco in user.cliente.enderecos_entrega.all %}
+        <div>
+            <p>
+                <strong>{{ endereco.logradouro }}, {{ endereco.numero }}</strong>
+                {% if endereco.complemento %}
+                    — {{ endereco.complemento }}
+                {% endif %}
+                <br>
+                {{ endereco.bairro }} · {{ endereco.cidade }}/{{ endereco.estado }}
+                <br>
+                CEP {{ endereco.cep }}
+            </p>
+
+            <a class="btn ghost"
+               href="{% url 'clientes:editar_endereco' endereco.pk %}">
+                Editar endereço
+            </a>
+        </div>
+    {% empty %}
+        <p>Você ainda não cadastrou um endereço de entrega.</p>
+    {% endfor %}
+
+    <div>
+        <a class="btn primary" href="{% url 'clientes:cadastrar_endereco' %}">
+            Cadastrar endereço
+        </a>
+    </div>
+</section>
+
+<section class="wrap section">
+
+
+    <header class="page-heading">
+        <p class="eyebrow"><span></span> Minha conta</p>
+        <h1>Meu perfil</h1>
+    </header>
+
+    {% if user.is_authenticated %}
+
+        <div class="profile-layout">
+
+            <section class="panel">
+
+                <div class="avatar">
+
+                    {% if user.cliente.foto %}
+
+                        <img
+                            src="{{ user.cliente.foto.url }}"
+                            alt="Foto de perfil"
+                            class="avatar-foto"
+                        >
+
+                    {% else %}
+
+                        {{ user.get_username|slice:':1'|upper }}
+
+                    {% endif %}
+
+                </div>
+
+                <h2>
+                    {{ user.get_full_name|default:user.get_username }}
+                </h2>
+
+                <h3>Dados da conta</h3>
+
+                <dl class="facts">
+
+                    <dt>Usuário</dt>
+                    <dd>{{ user.get_username }}</dd>
+
+                    <dt>E-mail</dt>
+                    <dd>{{ user.email|default:'Não cadastrado' }}</dd>
+
+                    <dt>Membro desde</dt>
+                    <dd>{{ user.date_joined|date:'d/m/Y' }}</dd>
+
+                </dl>
+
+                {% if user.cliente %}
+
+                    <h3>Dados pessoais</h3>
+
+                    <dl class="facts">
+
+                        <dt>CPF</dt>
+                        <dd>{{ user.cliente.cpf }}</dd>
+
+                        <dt>Telefone</dt>
+                        <dd>{{ user.cliente.telefone|default:'Não informado' }}</dd>
+
+                        <dt>Nome social</dt>
+                        <dd>{{ user.cliente.nome_social|default:'Não informado' }}</dd>
+
+                        <dt>Data de nascimento</dt>
+                        <dd>{{ user.cliente.data_nascimento|date:'d/m/Y'|default:'Não informada' }}</dd>
+
+                        <dt>Sexo</dt>
+                        <dd>{{ user.cliente.get_sexo_display }}</dd>
+
+                        <dt>Time do coração</dt>
+                        <dd>{{ user.cliente.time_de_coracao.nome|default:'Não informado' }}</dd>
+
+                    </dl>
+
+                {% endif %}
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
+
+                    {% if user.cliente %}
+
+                        <a href="{% url 'clientes:editar_perfil' %}" class="btn primary">
+                            Editar perfil
+                        </a>
+
+                    {% endif %}
+
+                    {% if sair %}
+
+                        <form action="{{ sair }}" method="post">
+
+                            {% csrf_token %}
+
+                            <button class="btn ghost" type="submit">
+                                Sair da conta
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+            <section class="panel">
+
+                <h2>Meus pedidos</h2>
+
+                <div class="orders">
+
+                    {% for pedido in pedidos %}
+
+                        <div class="order">
+
+                            <div>
+
+                                <strong>Pedido #{{ pedido.pk }}</strong>
+
+                                <p class="muted">
+                                    {{ pedido.criado_em|date:'d/m/Y' }}
+                                </p>
+
+                            </div>
+
+                            <span class="status">
+                                {{ pedido.get_status_display }}
+                            </span>
+
+                        </div>
+
+                    {% empty %}
+
+                        <p class="muted">
+                            Você ainda não fez nenhum pedido.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        </div>
+
+    {% else %}
+
+        <div class="panel">
+
+            <p>
+                Entre na sua conta para ver seus dados
+                e acompanhar seus pedidos.
+            </p>
+
+            <a class="btn primary" href="{{ entrar|default:'/accounts/login/' }}">
+                Entrar
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

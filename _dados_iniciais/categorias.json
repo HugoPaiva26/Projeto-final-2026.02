@@ -1,0 +1,83 @@
+
+[
+    {
+        "nome": "Nacional",
+        "descricao": "Camisas de clubes do futebol brasileiro."
+    },
+    {
+        "nome": "Internacional",
+        "descricao": "Camisas de clubes do futebol internacional."
+    },
+    {
+        "nome": "Seleção",
+        "descricao": "Camisas de seleções nacionais de futebol."
+    },
+    {
+        "nome": "Retrô",
+        "descricao": "Camisas inspiradas em modelos clássicos e históricos."
+    },
+    {
+        "nome": "Edição Especial",
+        "descricao": "Camisas comemorativas e edições limitadas."
+    },
+    {
+        "nome": "Masculina",
+        "descricao": "Camisas de futebol com modelagem masculina."
+    },
+    {
+        "nome": "Feminina",
+        "descricao": "Camisas de futebol com modelagem feminina."
+    },
+    {
+        "nome": "Infantil",
+        "descricao": "Camisas de futebol destinadas ao público infantil."
+    },
+    {
+        "nome": "Versão Jogador",
+        "descricao": "Camisas com modelagem e tecnologia de jogo profissional."
+    },
+    {
+        "nome": "Versão Torcedor",
+        "descricao": "Camisas desenvolvidas para o uso dos torcedores."
+    },
+    {
+        "nome": "Uniforme Titular",
+        "descricao": "Camisas utilizadas como primeiro uniforme dos clubes."
+    },
+    {
+        "nome": "Uniforme Reserva",
+        "descricao": "Camisas utilizadas como segundo uniforme dos clubes."
+    },
+    {
+        "nome": "Terceiro Uniforme",
+        "descricao": "Camisas alternativas utilizadas pelos clubes."
+    },
+    {
+        "nome": "Goleiro",
+        "descricao": "Camisas destinadas aos goleiros."
+    },
+    {
+        "nome": "Treino",
+        "descricao": "Camisas utilizadas durante treinamentos."
+    },
+    {
+        "nome": "Pré-jogo",
+        "descricao": "Camisas utilizadas no aquecimento antes das partidas."
+    },
+    {
+        "nome": "Manga Longa",
+        "descricao": "Camisas de futebol com mangas compridas."
+    },
+    {
+        "nome": "Personalizada",
+        "descricao": "Camisas que permitem personalização de nome e número."
+    },
+    {
+        "nome": "Colecionador",
+        "descricao": "Camisas de interesse histórico e colecionável."
+    },
+    {
+        "nome": "Casual",
+        "descricao": "Camisas inspiradas no futebol para uso cotidiano."
+    }
+]

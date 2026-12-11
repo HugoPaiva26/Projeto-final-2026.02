@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Carrinho | Manto 10{% endblock %}
+
+{% block content %}
+{% url 'produtos:lista' as catalogo %}
+
+<section class="wrap section">
+  <header class="page-heading">
+    <p class="eyebrow"><span></span> Sua seleção</p>
+    <h1>Carrinho</h1>
+  </header>
+
+  {% if pedido_confirmado %}
+    <p class="panel" role="status">
+      Pedido #{{ pedido_confirmado }} registrado com sucesso.
+    </p>
+  {% endif %}
+
+  <div class="row g-4 align-items-start" {% if demo %}data-demo-cart{% endif %}>
+    <div class="col-12 col-lg-8">
+      <div class="panel cart-items" {% if demo %}data-cart-items{% endif %}>
+        {% for item in itens %}
+          {% url 'pedidos:atualizar_carrinho' item.produto.pk as atualizar %}
+          {% url 'pedidos:remover_do_carrinho' item.produto.pk as remover %}
+
+          <article class="cart-item">
+            {% if item.produto.imagem %}
+              <img class="cart-thumb" src="{{ item.produto.imagem.url }}" alt="">
+            {% else %}
+              <div class="shirt-stage cart-thumb {{ item.produto.arte|default:'rubro' }}">
+                <span class="shirt" aria-hidden="true"></span>
+              </div>
+            {% endif %}
+
+            <div>
+              <h2>{{ item.produto.nome }}</h2>
+              <p class="muted">R$ {{ item.produto.preco|floatformat:2 }} por unidade</p>
+
+              {% if atualizar %}
+                <form action="{{ atualizar }}" method="post" class="inline-form">
+                  {% csrf_token %}
+                  <label for="q-{{ item.produto.pk }}">Qtd.</label>
+                  <input
+                    id="q-{{ item.produto.pk }}"
+                    type="number"
+                    name="quantidade"
+                    min="1"
+                    max="{{ item.produto.quantidade_estoque }}"
+                    value="{{ item.quantidade }}"
+                    required
+                  >
+                  <button class="text-button" type="submit">Atualizar</button>
+                </form>
+              {% else %}
+                <p>Qtd. {{ item.quantidade }}</p>
+              {% endif %}
+            </div>
+
+            <div class="cart-line-end">
+              <strong>R$ {{ item.subtotal|floatformat:2 }}</strong>
+
+              {% if remover %}
+                <form action="{{ remover }}" method="post">
+                  {% csrf_token %}
+                  <button class="text-button" type="submit">Remover</button>
+                </form>
+              {% endif %}
+            </div>
+          </article>
+        {% empty %}
+          <p>Seu carrinho está vazio.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+      <aside class="panel summary">
+        <h2>Resumo do pedido</h2>
+
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <strong data-cart-total>R$ {{ subtotal|default:0|floatformat:2 }}</strong>
+        </div>
+
+        {% if itens %}
+          <a class="btn primary" href="{% url 'pedidos:finalizar' %}">
+            Finalizar compra <span class="icon-arrow" aria-hidden="true"></span>
+          </a>
+        {% endif %}
+
+        <a class="btn ghost" href="{{ catalogo|default:'/produtos/' }}">
+          Continuar comprando
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

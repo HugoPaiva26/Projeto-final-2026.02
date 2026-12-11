@@ -8,10 +8,12 @@ from produtos import views
 urlpatterns = [
     path("", views.inicio, name="inicio"),
     path("admin/", admin.site.urls),
+
     path("produtos/", include("produtos.urls")),
+    path("clientes/", include("clientes.urls")),
+    path("pedidos/", include("pedidos.urls")),
+
     path("accounts/", include("django.contrib.auth.urls")),
-    path("perfil/", views.perfil, name="perfil"),
-    path("carrinho/", views.carrinho, name="carrinho"),
 ]
 
 if settings.DEBUG:

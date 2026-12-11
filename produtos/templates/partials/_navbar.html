@@ -1,18 +1,48 @@
-{% url 'paginas:home' as inicio %}
-{% url 'produtos:lista' as catalogo %}
-{% url 'conta:perfil' as perfil %}
-{% url 'carrinho:detalhe' as carrinho %}
 {% url 'login' as login_url %}
+
 <header class="site-header">
-  <div class="wrap nav-shell">
-    <a class="brand" href="{{ inicio|default:'/' }}"><span class="brand-mark" aria-hidden="true">11</span> Onze em Campo</a>
-    <nav class="main-nav" aria-label="Navegação principal">
-      <a href="{{ inicio|default:'/' }}" {% if pagina == 'inicio' %}aria-current="page"{% endif %}>Início</a>
-      <a href="{{ catalogo|default:'/produtos/' }}" {% if pagina == 'catalogo' %}aria-current="page"{% endif %}>Camisas</a>
-    </nav>
-    <nav class="nav-actions" aria-label="Área do cliente">
-      <a href="{% if user.is_authenticated or demo %}{{ perfil|default:'/perfil/' }}{% else %}{{ login_url|default:'/accounts/login/' }}{% endif %}"><span class="nav-user" aria-hidden="true"></span> {% if user.is_authenticated or demo %}Perfil{% else %}Entrar{% endif %}</a>
-      <a class="nav-cart" href="{{ carrinho|default:'/carrinho/' }}"><span class="nav-bag" aria-hidden="true"></span> Carrinho <span class="cart-count" data-cart-count>{{ quantidade_carrinho|default:0 }}</span></a>
-    </nav>
+  <div class="wrap">
+    <div class="row g-2 align-items-center justify-content-between py-3">
+
+      <div class="col-auto col-lg-4 order-1">
+        <a class="brand" href="{% url 'inicio' %}">
+          <span>Manto</span>
+          <span class="brand-mark" aria-hidden="true">10</span>
+          
+        </a>
+      </div>
+
+      <div class="col-12 col-lg-4 order-3 order-lg-2">
+        <nav class="main-nav d-flex justify-content-center gap-3" aria-label="Menu principal">
+          <a href="{% url 'inicio' %}">Início</a>
+          <a href="{% url 'produtos:lista' %}">Camisas</a>
+        </nav>
+      </div>
+
+      <div class="col-auto col-lg-4 order-2 order-lg-3">
+        <div class="nav-actions d-flex flex-nowrap align-items-center justify-content-end gap-3">
+          {% if user.is_authenticated or demo %}
+            <a class="d-inline-flex align-items-center gap-2 text-nowrap flex-shrink-0"
+              href="{% url 'clientes:perfil' %}">
+              <span class="nav-user" aria-hidden="true"></span>
+              <span>Perfil</span>
+            </a>
+          {% else %}
+            <a class="d-inline-flex align-items-center gap-2 text-nowrap flex-shrink-0"
+              href="{{ login_url|default:'/accounts/login/' }}">
+              <span class="nav-user" aria-hidden="true"></span>
+              <span>Entrar</span>
+            </a>
+          {% endif %}
+
+          <a class="nav-cart flex-shrink-0" href="{% url 'pedidos:carrinho' %}">
+            <span class="nav-bag" aria-hidden="true"></span>
+            <span>Carrinho</span>
+            <span class="cart-count" data-cart-count>{{ quantidade_carrinho|default:0 }}</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
   </div>
 </header>

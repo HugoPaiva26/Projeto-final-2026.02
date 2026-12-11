@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Criar conta | Manto 10{% endblock %}
+
+{% block content %}
+
+<section class="wrap section narrow">
+
+    <header class="page-heading">
+
+        <p class="eyebrow">
+            <span></span> Minha conta
+        </p>
+
+        <h1>Faça parte da nossa torcida.</h1>
+
+        <p>
+            Crie sua conta e encontre o manto do seu time.
+        </p>
+
+    </header>
+
+    <form method="post" class="panel stack">
+
+        {% csrf_token %}
+
+        <h2>Dados de acesso</h2>
+
+        {{ usuario_form.as_p }}
+
+        <hr style="opacity: 0.2; margin: 20px 0;">
+
+        <h2>Dados pessoais</h2>
+
+        {{ cliente_form.as_p }}
+
+        <div style="margin-top: 20px;">
+
+            <button type="submit" class="btn primary">
+                Criar minha conta
+                <span class="icon-arrow" aria-hidden="true"></span>
+            </button>
+
+        </div>
+
+        <p style="margin-top: 15px;">
+            Já possui uma conta?
+
+            <a href="{% url 'login' %}">
+                Entrar
+            </a>
+        </p>
+
+    </form>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Cadastrar endereço | Manto 10{% endblock %}
+
+{% block content %}
+
+<section class="wrap section narrow">
+
+    <header class="page-heading">
+
+        <p class="eyebrow">
+            <span></span> Minha conta
+        </p>
+
+        <h1>Cadastrar endereço</h1>
+
+        <p class="muted">
+            Informe o endereço onde deseja receber seus pedidos.
+        </p>
+
+    </header>
+
+    <form method="post" class="panel stack">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn primary">
+            Salvar endereço
+        </button>
+
+        <a href="{% url 'clientes:perfil' %}" class="btn ghost">
+            Cancelar
+        </a>
+
+    </form>
+
+</section>
+
+{% endblock %}

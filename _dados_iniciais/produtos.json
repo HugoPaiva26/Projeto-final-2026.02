@@ -1,0 +1,422 @@
+[
+    {
+        "categoria": "Nacional",
+        "nome": "Camisa nacional - Flamengo",
+        "descricao": "Camisa nacional inspirada no futebol de Flamengo, ideal para fãs e torcedores.",
+        "preco": "149.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Nacional",
+        "nome": "Camisa nacional - Corinthians",
+        "descricao": "Camisa nacional inspirada no futebol de Corinthians, ideal para fãs e torcedores.",
+        "preco": "159.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Nacional",
+        "nome": "Camisa nacional - Palmeiras",
+        "descricao": "Camisa nacional inspirada no futebol de Palmeiras, ideal para fãs e torcedores.",
+        "preco": "169.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Internacional",
+        "nome": "Camisa internacional - Real Madrid",
+        "descricao": "Camisa internacional inspirada no futebol de Real Madrid, ideal para fãs e torcedores.",
+        "preco": "199.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Internacional",
+        "nome": "Camisa internacional - Barcelona",
+        "descricao": "Camisa internacional inspirada no futebol de Barcelona, ideal para fãs e torcedores.",
+        "preco": "209.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Internacional",
+        "nome": "Camisa internacional - Liverpool",
+        "descricao": "Camisa internacional inspirada no futebol de Liverpool, ideal para fãs e torcedores.",
+        "preco": "219.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Seleção",
+        "nome": "Camisa de seleção - Brasil",
+        "descricao": "Camisa de seleção inspirada no futebol de Brasil, ideal para fãs e torcedores.",
+        "preco": "179.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Seleção",
+        "nome": "Camisa de seleção - Argentina",
+        "descricao": "Camisa de seleção inspirada no futebol de Argentina, ideal para fãs e torcedores.",
+        "preco": "189.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Seleção",
+        "nome": "Camisa de seleção - França",
+        "descricao": "Camisa de seleção inspirada no futebol de França, ideal para fãs e torcedores.",
+        "preco": "199.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Retrô",
+        "nome": "Camisa retrô - Brasil 2002",
+        "descricao": "Camisa retrô inspirada no futebol de Brasil 2002, ideal para fãs e torcedores.",
+        "preco": "229.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Retrô",
+        "nome": "Camisa retrô - Milan 2007",
+        "descricao": "Camisa retrô inspirada no futebol de Milan 2007, ideal para fãs e torcedores.",
+        "preco": "239.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Retrô",
+        "nome": "Camisa retrô - Santos 1962",
+        "descricao": "Camisa retrô inspirada no futebol de Santos 1962, ideal para fãs e torcedores.",
+        "preco": "249.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Edição Especial",
+        "nome": "Camisa edição especial - Flamengo",
+        "descricao": "Camisa edição especial inspirada no futebol de Flamengo, ideal para fãs e torcedores.",
+        "preco": "249.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Edição Especial",
+        "nome": "Camisa edição especial - Vasco",
+        "descricao": "Camisa edição especial inspirada no futebol de Vasco, ideal para fãs e torcedores.",
+        "preco": "259.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Edição Especial",
+        "nome": "Camisa edição especial - Botafogo",
+        "descricao": "Camisa edição especial inspirada no futebol de Botafogo, ideal para fãs e torcedores.",
+        "preco": "269.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Masculina",
+        "nome": "Camisa masculina - São Paulo",
+        "descricao": "Camisa masculina inspirada no futebol de São Paulo, ideal para fãs e torcedores.",
+        "preco": "139.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Masculina",
+        "nome": "Camisa masculina - Grêmio",
+        "descricao": "Camisa masculina inspirada no futebol de Grêmio, ideal para fãs e torcedores.",
+        "preco": "149.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Masculina",
+        "nome": "Camisa masculina - Cruzeiro",
+        "descricao": "Camisa masculina inspirada no futebol de Cruzeiro, ideal para fãs e torcedores.",
+        "preco": "159.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Feminina",
+        "nome": "Camisa feminina - Fluminense",
+        "descricao": "Camisa feminina inspirada no futebol de Fluminense, ideal para fãs e torcedores.",
+        "preco": "139.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Feminina",
+        "nome": "Camisa feminina - Palmeiras",
+        "descricao": "Camisa feminina inspirada no futebol de Palmeiras, ideal para fãs e torcedores.",
+        "preco": "149.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Feminina",
+        "nome": "Camisa feminina - Corinthians",
+        "descricao": "Camisa feminina inspirada no futebol de Corinthians, ideal para fãs e torcedores.",
+        "preco": "159.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Infantil",
+        "nome": "Camisa infantil - Flamengo",
+        "descricao": "Camisa infantil inspirada no futebol de Flamengo, ideal para fãs e torcedores.",
+        "preco": "99.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Infantil",
+        "nome": "Camisa infantil - Brasil",
+        "descricao": "Camisa infantil inspirada no futebol de Brasil, ideal para fãs e torcedores.",
+        "preco": "109.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Infantil",
+        "nome": "Camisa infantil - Real Madrid",
+        "descricao": "Camisa infantil inspirada no futebol de Real Madrid, ideal para fãs e torcedores.",
+        "preco": "119.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Versão Jogador",
+        "nome": "Camisa versão jogador - Manchester City",
+        "descricao": "Camisa versão jogador inspirada no futebol de Manchester City, ideal para fãs e torcedores.",
+        "preco": "299.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Versão Jogador",
+        "nome": "Camisa versão jogador - Bayern de Munique",
+        "descricao": "Camisa versão jogador inspirada no futebol de Bayern de Munique, ideal para fãs e torcedores.",
+        "preco": "309.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Versão Jogador",
+        "nome": "Camisa versão jogador - PSG",
+        "descricao": "Camisa versão jogador inspirada no futebol de PSG, ideal para fãs e torcedores.",
+        "preco": "319.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Versão Torcedor",
+        "nome": "Camisa versão torcedor - Arsenal",
+        "descricao": "Camisa versão torcedor inspirada no futebol de Arsenal, ideal para fãs e torcedores.",
+        "preco": "159.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Versão Torcedor",
+        "nome": "Camisa versão torcedor - Chelsea",
+        "descricao": "Camisa versão torcedor inspirada no futebol de Chelsea, ideal para fãs e torcedores.",
+        "preco": "169.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Versão Torcedor",
+        "nome": "Camisa versão torcedor - Juventus",
+        "descricao": "Camisa versão torcedor inspirada no futebol de Juventus, ideal para fãs e torcedores.",
+        "preco": "179.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Uniforme Titular",
+        "nome": "Camisa uniforme titular - Atlético Mineiro",
+        "descricao": "Camisa uniforme titular inspirada no futebol de Atlético Mineiro, ideal para fãs e torcedores.",
+        "preco": "169.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Uniforme Titular",
+        "nome": "Camisa uniforme titular - Internacional",
+        "descricao": "Camisa uniforme titular inspirada no futebol de Internacional, ideal para fãs e torcedores.",
+        "preco": "179.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Uniforme Titular",
+        "nome": "Camisa uniforme titular - Bahia",
+        "descricao": "Camisa uniforme titular inspirada no futebol de Bahia, ideal para fãs e torcedores.",
+        "preco": "189.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Uniforme Reserva",
+        "nome": "Camisa uniforme reserva - Fortaleza",
+        "descricao": "Camisa uniforme reserva inspirada no futebol de Fortaleza, ideal para fãs e torcedores.",
+        "preco": "159.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Uniforme Reserva",
+        "nome": "Camisa uniforme reserva - Sport",
+        "descricao": "Camisa uniforme reserva inspirada no futebol de Sport, ideal para fãs e torcedores.",
+        "preco": "169.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Uniforme Reserva",
+        "nome": "Camisa uniforme reserva - Ceará",
+        "descricao": "Camisa uniforme reserva inspirada no futebol de Ceará, ideal para fãs e torcedores.",
+        "preco": "179.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Terceiro Uniforme",
+        "nome": "Camisa terceiro uniforme - Roma",
+        "descricao": "Camisa terceiro uniforme inspirada no futebol de Roma, ideal para fãs e torcedores.",
+        "preco": "189.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Terceiro Uniforme",
+        "nome": "Camisa terceiro uniforme - Napoli",
+        "descricao": "Camisa terceiro uniforme inspirada no futebol de Napoli, ideal para fãs e torcedores.",
+        "preco": "199.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Terceiro Uniforme",
+        "nome": "Camisa terceiro uniforme - Borussia Dortmund",
+        "descricao": "Camisa terceiro uniforme inspirada no futebol de Borussia Dortmund, ideal para fãs e torcedores.",
+        "preco": "209.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Goleiro",
+        "nome": "Camisa de goleiro - Brasil",
+        "descricao": "Camisa de goleiro inspirada no futebol de Brasil, ideal para fãs e torcedores.",
+        "preco": "189.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Goleiro",
+        "nome": "Camisa de goleiro - Liverpool",
+        "descricao": "Camisa de goleiro inspirada no futebol de Liverpool, ideal para fãs e torcedores.",
+        "preco": "199.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Goleiro",
+        "nome": "Camisa de goleiro - São Paulo",
+        "descricao": "Camisa de goleiro inspirada no futebol de São Paulo, ideal para fãs e torcedores.",
+        "preco": "209.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Treino",
+        "nome": "Camisa de treino - Barcelona",
+        "descricao": "Camisa de treino inspirada no futebol de Barcelona, ideal para fãs e torcedores.",
+        "preco": "119.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Treino",
+        "nome": "Camisa de treino - Flamengo",
+        "descricao": "Camisa de treino inspirada no futebol de Flamengo, ideal para fãs e torcedores.",
+        "preco": "129.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Treino",
+        "nome": "Camisa de treino - Manchester United",
+        "descricao": "Camisa de treino inspirada no futebol de Manchester United, ideal para fãs e torcedores.",
+        "preco": "139.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Pré-jogo",
+        "nome": "Camisa pré-jogo - PSG",
+        "descricao": "Camisa pré-jogo inspirada no futebol de PSG, ideal para fãs e torcedores.",
+        "preco": "129.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Pré-jogo",
+        "nome": "Camisa pré-jogo - Arsenal",
+        "descricao": "Camisa pré-jogo inspirada no futebol de Arsenal, ideal para fãs e torcedores.",
+        "preco": "139.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Pré-jogo",
+        "nome": "Camisa pré-jogo - Real Madrid",
+        "descricao": "Camisa pré-jogo inspirada no futebol de Real Madrid, ideal para fãs e torcedores.",
+        "preco": "149.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Manga Longa",
+        "nome": "Camisa manga longa - Milan",
+        "descricao": "Camisa manga longa inspirada no futebol de Milan, ideal para fãs e torcedores.",
+        "preco": "209.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Manga Longa",
+        "nome": "Camisa manga longa - Chelsea",
+        "descricao": "Camisa manga longa inspirada no futebol de Chelsea, ideal para fãs e torcedores.",
+        "preco": "219.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Manga Longa",
+        "nome": "Camisa manga longa - Grêmio",
+        "descricao": "Camisa manga longa inspirada no futebol de Grêmio, ideal para fãs e torcedores.",
+        "preco": "229.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Personalizada",
+        "nome": "Camisa personalizada - Brasil",
+        "descricao": "Camisa personalizada inspirada no futebol de Brasil, ideal para fãs e torcedores.",
+        "preco": "219.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Personalizada",
+        "nome": "Camisa personalizada - Vasco",
+        "descricao": "Camisa personalizada inspirada no futebol de Vasco, ideal para fãs e torcedores.",
+        "preco": "229.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Personalizada",
+        "nome": "Camisa personalizada - Corinthians",
+        "descricao": "Camisa personalizada inspirada no futebol de Corinthians, ideal para fãs e torcedores.",
+        "preco": "239.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Colecionador",
+        "nome": "Camisa de colecionador - Argentina 1986",
+        "descricao": "Camisa de colecionador inspirada no futebol de Argentina 1986, ideal para fãs e torcedores.",
+        "preco": "329.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Colecionador",
+        "nome": "Camisa de colecionador - Brasil 1970",
+        "descricao": "Camisa de colecionador inspirada no futebol de Brasil 1970, ideal para fãs e torcedores.",
+        "preco": "339.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Colecionador",
+        "nome": "Camisa de colecionador - Ajax 1995",
+        "descricao": "Camisa de colecionador inspirada no futebol de Ajax 1995, ideal para fãs e torcedores.",
+        "preco": "349.90",
+        "quantidade_estoque": 20
+    },
+    {
+        "categoria": "Casual",
+        "nome": "Camisa casual - Santos",
+        "descricao": "Camisa casual inspirada no futebol de Santos, ideal para fãs e torcedores.",
+        "preco": "89.90",
+        "quantidade_estoque": 12
+    },
+    {
+        "categoria": "Casual",
+        "nome": "Camisa casual - Botafogo",
+        "descricao": "Camisa casual inspirada no futebol de Botafogo, ideal para fãs e torcedores.",
+        "preco": "99.90",
+        "quantidade_estoque": 16
+    },
+    {
+        "categoria": "Casual",
+        "nome": "Camisa casual - Fluminense",
+        "descricao": "Camisa casual inspirada no futebol de Fluminense, ideal para fãs e torcedores.",
+        "preco": "109.90",
+        "quantidade_estoque": 20
+    }
+]
